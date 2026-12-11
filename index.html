@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nafis Gullar — gul do‘koni</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+<style>
+:root{--bg:#fdf6f8;--pink:#f4cfda;--rose:#b4476a;--sage:#dfe9dc;--ink:#442a36}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Nunito,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;line-height:1.15}
+h2{font-size:2.4rem;text-align:center;margin-bottom:32px}
+header{position:sticky;top:0;z-index:10;background:#fffc;backdrop-filter:blur(8px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:14px 6%}
+.logo{font:600 1.7rem 'Cormorant Garamond',serif;color:var(--rose)}
+nav{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+nav a{color:var(--ink);text-decoration:none;transition:color .3s}
+nav a:hover{color:var(--rose)}
+section{padding:70px 6%;scroll-margin-top:60px}
+.hero{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:50px;min-height:80vh;background:linear-gradient(135deg,var(--pink),var(--bg) 55%,var(--sage))}
+.hero div{max-width:480px}
+.hero h1{font-size:clamp(2.6rem,7vw,4.4rem);margin-bottom:16px}
+.hero p{margin-bottom:26px}
+.hero svg{width:min(340px,80vw)}
+button,.btn{display:inline-block;border:0;border-radius:30px;background:var(--rose);color:#fff;font:700 1rem Nunito,sans-serif;padding:11px 24px;cursor:pointer;text-decoration:none;transition:transform .25s,background .25s}
+button:hover,.btn:hover{background:#8f3252;transform:translateY(-3px)}
+.filters{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:30px}
+.filters button:not(.active){background:var(--pink);color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,280px));justify-content:center;gap:24px}
+.card{background:#fff;border-radius:120px 120px 20px 20px;padding:16px 16px 22px;text-align:center;transition:box-shadow .3s}
+.card:hover{box-shadow:0 14px 30px #b4476a33}
+.art{background:var(--sage);border-radius:110px 110px 12px 12px;padding:20px;overflow:hidden}
+.art svg{width:100%;height:190px;transition:transform .4s}
+.card:hover svg{transform:scale(1.1) rotate(4deg)}
+.price{font-weight:700;color:var(--rose);margin:4px 0 12px}
+.reviews{background:var(--sage)}
+blockquote{background:#fff;border-radius:20px;padding:24px;transition:transform .3s}
+blockquote:hover{transform:translateY(-6px)}
+blockquote b{display:block;margin-top:10px;color:var(--rose)}
+form{max-width:520px;margin:auto;display:grid;gap:12px}
+input,select,textarea{width:100%;padding:12px 16px;border:2px solid var(--pink);border-radius:14px;font:inherit;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--rose)}
+#total{text-align:center;font-weight:700}
+footer{text-align:center;padding:24px;background:var(--pink)}
+#toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,150px);background:var(--ink);color:#fff;padding:12px 22px;border-radius:30px;transition:transform .4s;visibility:hidden;z-index:20;width:max-content;max-width:90%}
+#toast.show{transform:translate(-50%,0);visibility:visible}
+</style>
+</head>
+<body>
+<header>
+  <span class="logo">Nafis Gullar</span>
+  <nav>
+    <a href="#kolleksiya">Guldastalar</a>
+    <a href="#fikrlar">Fikrlar</a>
+    <a href="#buyurtma">Buyurtma</a>
+    <button id="cartBtn">Savat (<span id="count">0</span>)</button>
+  </nav>
+</header>
+
+<section class="hero">
+  <div data-aos="fade-up">
+    <h1>Har bir tuyg‘uga mos guldasta</h1>
+    <p>Yangi uzilgan gullar, nafis bezak va tez yetkazib berish.</p>
+    <a class="btn" href="#kolleksiya">Guldasta tanlash</a>
+  </div>
+  <div id="heroArt"></div>
+</section>
+
+<section id="kolleksiya">
+  <h2>Guldastalar kolleksiyasi</h2>
+  <div class="filters">
+    <button class="active" data-f="all">Hammasi</button>
+    <button data-f="atirgul">Atirgullar</button>
+    <button data-f="bahor">Bahoriy</button>
+  </div>
+  <div class="grid" id="products"></div>
+</section>
+
+<section id="fikrlar" class="reviews">
+  <h2>Mijozlar fikri</h2>
+  <div class="grid">
+    <blockquote data-aos="fade-up">“Guldasta juda yangi va chiroyli ekan. Onamga juda yoqdi!”<b>Madina</b></blockquote>
+    <blockquote>“Aytilgan vaqtda yetkazib berishdi. Rahmat!”<b>Jasur</b></blockquote>
+    <blockquote>“Bezagi nafis, narxi ham maqbul.”<b>Nilufar</b></blockquote>
+  </div>
+</section>
+
+<section id="buyurtma">
+  <h2>Buyurtma berish</h2>
+  <form id="form" data-aos="fade-up">
+    <input id="name" placeholder="Ismingiz" required>
+    <input type="tel" placeholder="+998 90 123 45 67" pattern="\+?[0-9 ]{9,17}" required>
+    <input placeholder="Yetkazish manzili" required>
+    <input type="date" id="date" aria-label="Yetkazish sanasi" required>
+    <select id="select" aria-label="Guldasta"></select>
+    <input type="number" id="qty" min="1" max="50" value="1" aria-label="Soni" required>
+    <textarea rows="3" placeholder="Tabrik matni (ixtiyoriy)"></textarea>
+    <p id="total"></p>
+    <button type="submit">Buyurtmani yuborish</button>
+  </form>
+</section>
+
+<footer>© 2026 Nafis Gullar</footer>
+<div id="toast" role="status"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const items = [
+  {n:'Pushti orzu',   p:250000, t:'atirgul', c:'#e8809f'},
+  {n:'Qizil muhabbat',p:320000, t:'atirgul', c:'#c0304f'},
+  {n:'Oq nafosat',    p:280000, t:'atirgul', c:'#fff4f0'},
+  {n:'Bahor nafasi',  p:190000, t:'bahor',   c:'#f6b84b'},
+  {n:'Lavanda tushi', p:220000, t:'bahor',   c:'#a98bd0'},
+  {n:'Shaftoli tong', p:240000, t:'bahor',   c:'#f59c7a'}
+];
+const money = n => n.toLocaleString('ru-RU') + ' so‘m';
+
+// Guldasta rasmi (SVG)
+function bouquet(c){
+  const flower = (x,y) => `<g transform="translate(${x} ${y})">` +
+    [0,72,144,216,288].map(a=>`<circle cy="-15" r="15" fill="${c}" transform="rotate(${a})"/>`).join('') +
+    '<circle r="9" fill="#ffe08a"/></g>';
+  return `<svg viewBox="0 0 200 220" aria-hidden="true">
+    <path d="M60 80L100 190M100 60V190M140 80L100 190" stroke="#5f8a5a" stroke-width="5" fill="none"/>
+    <path d="M55 125L100 215L145 125L100 150Z" fill="#f4cfda"/>
+    ${flower(60,80)}${flower(140,80)}${flower(100,52)}${flower(100,106)}</svg>`;
+}
+$('heroArt').innerHTML = bouquet('#d9658a');
+
+function render(f){
+  $('products').innerHTML = items.map((x,i)=> f==='all'||x.t===f ? `
+    <article class="card">
+      <div class="art">${bouquet(x.c)}</div>
+      <h3>${x.n}</h3>
+      <p class="price">${money(x.p)}</p>
+      <button data-add="${i}">Savatga qo‘shish</button>
+    </article>` : '').join('');
+}
+render('all');
+
+$('select').innerHTML = items.map((x,i)=>`<option value="${i}">${x.n} — ${money(x.p)}</option>`).join('');
+
+function toast(msg){
+  $('toast').textContent = msg;
+  $('toast').classList.add('show');
+  clearTimeout(toast.t);
+  toast.t = setTimeout(()=>$('toast').classList.remove('show'), 2500);
+}
+
+function total(){
+  $('total').textContent = 'Jami: ' + money(items[$('select').value].p * Math.max(1, +$('qty').value));
+}
+$('select').onchange = $('qty').oninput = total;
+total();
+
+const cart = [];
+$('products').onclick = e => {
+  const i = e.target.dataset.add;
+  if(i === undefined) return;
+  cart.push(+i);
+  $('count').textContent = cart.length;
+  $('select').value = i;
+  $('qty').value = cart.filter(x=>x===+i).length;
+  total();
+  toast(items[i].n + ' savatga qo‘shildi');
+};
+
+$('cartBtn').onclick = () => {
+  if(!cart.length) return toast('Savat bo‘sh');
+  toast('Savatda: ' + [...new Set(cart)].map(i=>`${items[i].n} × ${cart.filter(x=>x===i).length}`).join(', '));
+  $('buyurtma').scrollIntoView();
+};
+
+document.querySelector('.filters').onclick = e => {
+  if(!e.target.dataset.f) return;
+  document.querySelectorAll('.filters button').forEach(b=>b.classList.toggle('active', b===e.target));
+  render(e.target.dataset.f);
+};
+
+const now = new Date();
+$('date').min = new Date(now - now.getTimezoneOffset()*60000).toISOString().slice(0,10);
+
+$('form').onsubmit = e => {
+  e.preventDefault();
+  toast(`Rahmat, ${$('name').value}! Buyurtmangiz qabul qilindi.`);
+  e.target.reset();
+  total();
+};
+
+if(window.AOS) AOS.init({duration:800, once:true});
+</script>
+</body>
+</html>
